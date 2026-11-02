@@ -343,3 +343,12 @@ code { color: var(--accent); font: .9em var(--font-mono); }
 .form-status.success { color: #8fd3a8; }
 .form-status.error { color: #e49aa0; }
 .contact-form .button { width: 100%; justify-content: center; }
+
+/* ---------- Mobile fixes ---------- */
+.hero-grid > * { min-width: 0; }
+.role-marquee { width: 100%; }
+
+/* iPhone Safari zooms into inputs smaller than 16px; keep them at 16px on phones */
+@media (max-width: 700px) {
+  .field input, .field textarea { font-size: 16px; }
+}

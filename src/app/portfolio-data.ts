@@ -27,7 +27,7 @@ export interface ExperienceEntry {
 export const PROFILE = {
   name: 'Mohammed Mujeeba',
   title: 'Front-End Developer | Angular | React | TypeScript',
-  location: 'Riyadh, Saudi Arabia',
+  location: 'Remote-first · Open to hybrid roles',
   email: 'mdmujeeba66@gmail.com',
   github: 'https://github.com/muzy326',
   linkedin: 'https://linkedin.com/in/mujeeba-mohammed-277953363',

@@ -117,8 +117,8 @@ const WEB3FORMS_ACCESS_KEY = '';
       <section class="hero page-shell" id="home" aria-labelledby="hero-title">
         <div class="hero-grid">
           <div>
-            <div class="availability">Open to on-site, hybrid &amp; remote roles</div>
-            <p class="eyebrow">Based in Riyadh, Saudi Arabia</p>
+            <div class="availability">Open to remote &amp; hybrid roles</div>
+            <p class="eyebrow">Available for remote work</p>
             <h1 id="hero-title">Hi, I'm <span>Mohammed Mujeeba</span></h1>
 
             <p class="sr-only">Front-End Developer and Full-Stack Developer</p>
@@ -197,7 +197,7 @@ const WEB3FORMS_ACCESS_KEY = '';
           <div class="about-copy">
             <p>{{ profile.summary }}</p>
             <p>I focus on responsive UI development, reusable components, and API integration, with an interest in building maintainable applications. I also understand backend APIs, databases, deployment, and AI integration.</p>
-            <p>I am based in Riyadh and open to on-site, hybrid, and remote front-end and web application development roles.</p>
+            <p>I'm open to remote and hybrid opportunities in front-end development, Angular, React, and web application development.</p>
             <div class="about-notes">
               <div class="note-card"><strong>Frontend first</strong><span>Responsive UI, reusable components, and practical interaction design.</span></div>
               <div class="note-card"><strong>Comfortable across the stack</strong><span>APIs, databases, deployment, and AI-assisted workflows.</span></div>

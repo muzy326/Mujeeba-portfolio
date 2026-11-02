@@ -353,6 +353,19 @@ function drawRadar(c: Ctx, w: number, h: number, t: number): void {
         </a>
         <button class="exit" type="button" (click)="exitStudio()">Back to Portfolio</button>
         <div #prompt class="prompt" role="status"></div>
+
+        <div class="touch-hint">Drag to look around · use the arrows to move</div>
+        <div class="dpad" aria-label="Movement controls">
+          <button type="button" class="up" aria-label="Move forward"
+            (pointerdown)="hold('w', $event)" (pointerup)="release('w')" (pointercancel)="release('w')" (pointerleave)="release('w')">▲</button>
+          <button type="button" class="left" aria-label="Move left"
+            (pointerdown)="hold('a', $event)" (pointerup)="release('a')" (pointercancel)="release('a')" (pointerleave)="release('a')">◀</button>
+          <button type="button" class="down" aria-label="Move back"
+            (pointerdown)="hold('s', $event)" (pointerup)="release('s')" (pointercancel)="release('s')" (pointerleave)="release('s')">▼</button>
+          <button type="button" class="right" aria-label="Move right"
+            (pointerdown)="hold('d', $event)" (pointerup)="release('d')" (pointercancel)="release('d')" (pointerleave)="release('d')">▶</button>
+        </div>
+        <button #openBtn type="button" class="open-btn" (click)="openNearby()">Open project ↗</button>
       </div>
 
       <div class="footer">Angular · Three.js · Built by Mohammed Mujeeba</div>
@@ -361,7 +374,7 @@ function drawRadar(c: Ctx, w: number, h: number, t: number): void {
   styles: [`
     :host { display: block; }
     .studio {
-      position: relative; height: 100vh; min-height: 560px; overflow: hidden;
+      position: relative; height: 100vh; height: 100dvh; min-height: 560px; overflow: hidden;
       color: #f3f6ff; background: #050814; font-family: Arial, sans-serif;
     }
     canvas { display: block; width: 100%; height: 100%; outline: none; cursor: grab; touch-action: none; }
@@ -391,6 +404,32 @@ function drawRadar(c: Ctx, w: number, h: number, t: number): void {
       opacity: 0; transition: opacity .2s;
     }
     .prompt.show { opacity: 1; }
+    .dpad, .touch-hint, .open-btn { display: none; }
+    .dpad {
+      position: absolute; right: 18px; bottom: 56px; pointer-events: auto;
+      grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(2, 56px); gap: 8px;
+    }
+    .dpad button {
+      border: 1px solid #536683; border-radius: 14px; background: #111c30cc; color: #fff;
+      font-size: 20px; touch-action: none; user-select: none; -webkit-user-select: none;
+    }
+    .dpad button:active { background: #17415b; }
+    .dpad .up { grid-column: 2; grid-row: 1; }
+    .dpad .left { grid-column: 1; grid-row: 2; }
+    .dpad .down { grid-column: 2; grid-row: 2; }
+    .dpad .right { grid-column: 3; grid-row: 2; }
+    .touch-hint { position: absolute; left: 16px; bottom: 56px; max-width: 150px; font-size: 12px; color: #d1d9eb; line-height: 1.5; }
+    .open-btn {
+      position: absolute; left: 50%; bottom: 150px; transform: translateX(-50%); pointer-events: auto;
+      padding: 14px 22px; border: 1px solid #80d9ff; border-radius: 999px; background: #0c1425ee;
+      color: #fff; font-size: 15px;
+    }
+    @media (pointer: coarse) {
+      .instructions, .prompt { display: none; }
+      .dpad { display: grid; }
+      .touch-hint { display: block; }
+      .open-btn.show { display: block; }
+    }
     .footer { position: absolute; bottom: 22px; right: 25px; color: #a6b5cf; font-size: 11px; letter-spacing: 1px; pointer-events: none; }
     @media (max-width: 600px) {
       .brand { top: 18px; left: 16px; }
@@ -405,6 +444,7 @@ export class Studio3DComponent implements AfterViewInit, OnDestroy {
   @Output() close = new EventEmitter<void>();
   @ViewChild('sceneCanvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;
   @ViewChild('prompt', { static: true }) promptRef!: ElementRef<HTMLDivElement>;
+  @ViewChild('openBtn', { static: true }) openBtnRef!: ElementRef<HTMLButtonElement>;
 
   private readonly zone = inject(NgZone);
   private renderer?: THREE.WebGLRenderer;
@@ -486,7 +526,8 @@ export class Studio3DComponent implements AfterViewInit, OnDestroy {
     this.camera = camera;
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const touchDevice = window.matchMedia('(pointer: coarse)').matches;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, touchDevice ? 1.5 : 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.1;
@@ -1065,6 +1106,7 @@ export class Studio3DComponent implements AfterViewInit, OnDestroy {
     }
     if (nearest === this.nearStation) return;
     this.nearStation = nearest;
+    this.openBtnRef.nativeElement.classList.toggle('show', nearest !== null);
     const prompt = this.promptRef.nativeElement;
     if (nearest) {
       prompt.textContent = `Press E to open ${nearest.title} on GitHub`;
@@ -1082,6 +1124,19 @@ export class Studio3DComponent implements AfterViewInit, OnDestroy {
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
     this.composer.setSize(w, h);
+  }
+
+  hold(key: string, event: Event): void {
+    event.preventDefault();
+    this.keys.add(key);
+  }
+
+  release(key: string): void {
+    this.keys.delete(key);
+  }
+
+  openNearby(): void {
+    if (this.nearStation) window.open(this.nearStation.url, '_blank', 'noopener');
   }
 
   exitStudio(): void {
