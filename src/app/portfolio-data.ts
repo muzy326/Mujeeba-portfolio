@@ -115,9 +115,9 @@ export const PROJECTS: readonly PortfolioProject[] = [
 
 export const EXPERIENCE: readonly ExperienceEntry[] = [
   {
-    role: 'Front-End Developer',
+    role: 'Jr. Software Engineer',
     company: 'PEP Systems',
-    dates: 'June 2023 – May 2025',
+    dates: '11 April,2022  – May 2025',
     responsibilities: [
       'Developed and maintained frontend interfaces using Angular and TypeScript.',
       'Implemented reusable UI components and responsive layouts.',
@@ -127,20 +127,34 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     ],
   },
   {
-    role: 'Independent Developer',
-    company: 'Personal projects',
-    dates: 'June 2025 – Present',
+    role: 'Freelance Frontend Developer',
+    company: 'Client Projects',
+    dates: 'June 2025 – Present | Jeddah, Saudi Arabia (Remote)',
     responsibilities: [
-      'Design, develop, test, and deploy personal full-stack projects.',
-      'Build applications using Angular, React, Node.js, Express.js, and PostgreSQL.',
-      'Integrate authentication, APIs, and AI-assisted workflows.',
+      'Work directly with clients to understand requirements and develop responsive web applications.',
+      'Build applications using Angular, React,TypeScript,JavaScript Node.js, Express.js, and PostgreSQL,',
+      'Develop reusable components and integrate REST APIs.',
+      'Ensure responsive layouts, cross-browser compatibility, and smooth user experiences.',
+      'Collaborate with clients, implement feedback, and deliver project updates.',
       'Improve application usability, maintainability, and reliability.',
     ],
   },
 ];
 
-export const EDUCATION = {
-  qualification:
-    'Master of Technology (M.Tech.) in Electrical and Electronics Engineering — Power System Analysis',
-  institution: 'Jawaharlal Nehru Technological University Hyderabad (JNTUH)',
-} as const;
+// export const EDUCATION = {
+//   qualification:
+//     'Master of Technology (M.Tech.) in Electrical and Electronics Engineering — Power System Analysis',
+//   institution: 'Jawaharlal Nehru Technological University Hyderabad (JNTUH)',
+// } as const;
+export const EDUCATION = [
+  {
+    qualification:
+      'Master of Technology (M.Tech.) in Electrical and Electronics Engineering — Power System Analysis',
+    institution: 'Jawaharlal Nehru Technological University Hyderabad (JNTUH)',
+  },
+  {
+    qualification: 'Bachelor of Technology (B.Tech.)  in Electrical and Electronics Engineering — EEE',
+    institution: 'Jawaharlal Nehru Technological University Hyderabad (JNTUH)',
+  
+  },
+] as const;

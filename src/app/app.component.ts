@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, HostListener, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Studio3DComponent } from './studio-3d.component';
+
 import {
   EDUCATION,
   EXPERIENCE,
@@ -117,9 +118,9 @@ const WEB3FORMS_ACCESS_KEY = '';
       <section class="hero page-shell" id="home" aria-labelledby="hero-title">
         <div class="hero-grid">
           <div>
-            <div class="availability">Open to remote &amp; hybrid roles</div>
-            <p class="eyebrow">Available for remote work</p>
-            <h1 id="hero-title">Hi, I'm <span>Mohammed Mujeeba</span></h1>
+            <div class="availability">Based in Jeddah, Saudi Arabia | Valid Iqama (Dependent Visa) | Available Immediately | Open to On-site & Remote Opportunities &amp; hybrid roles</div>
+            <!-- <p class="eyebrow">Available for remote work</p> -->
+            <h1 id="hero-title">Hi, I'm <span>Mujeeba</span></h1>
 
             <p class="sr-only">Front-End Developer and Full-Stack Developer</p>
             <div class="role-marquee" aria-hidden="true">
@@ -246,18 +247,23 @@ const WEB3FORMS_ACCESS_KEY = '';
               </article>
             </div>
           </div>
-          <div class="education">
-            <div class="section-heading">
-              <p class="eyebrow">05 / Education</p>
-              <h2>Academic foundation.</h2>
-            </div>
-            <article class="education-card">
-              <h3>{{ education.qualification }}</h3>
-              <p>{{ education.institution }}</p>
-              <p class="education-meta">QUALIFICATION · POWER SYSTEM ANALYSIS</p>
-            </article>
-          </div>
-        </div>
+         <div class="education">
+  <div class="section-heading">
+    <p class="eyebrow">05 / Education</p>
+    <h2>Academic foundation.</h2>
+  </div>
+
+  <div class="education-list">
+    @for (edu of education; track edu) {
+      <article class="education-card">
+        <h3>{{ edu.qualification }}</h3>
+        <p>{{ edu.institution }}</p>
+        <!-- <p class="education-meta">QUALIFICATION · {{ edu.year }}</p> -->
+      </article>
+    }
+  </div>
+</div>
+</div>
       </section>
 
       <section class="contact-section" id="contact" aria-labelledby="contact-title">
