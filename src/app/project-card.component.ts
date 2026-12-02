@@ -27,7 +27,7 @@ import type { PortfolioProject } from './portfolio-data';
         <p class="project-description">{{ project.description }}</p>
         <div class="project-focus" *ngIf="project.focus">
           <strong>Scope:</strong> {{ project.focus }}
-          The public demo may take time to start after inactivity.
+          Live Demo Available on Request.
         </div>
         <div class="project-tags" aria-label="Technologies">
           <span class="tag" *ngFor="let technology of project.technologies">
